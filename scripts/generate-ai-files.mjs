@@ -27,12 +27,16 @@ const umamiWebsiteId =
 const readJson = (file) =>
   JSON.parse(readFileSync(resolve(root, "about-me-data", file), "utf8"));
 
+const readSrcJson = (file) =>
+  JSON.parse(readFileSync(resolve(root, "src", "data", file), "utf8"));
+
 const personal = readJson("personal.json");
 const experience = readJson("experience.json");
 const projects = readJson("projects.json");
 const openSource = readJson("open-source.json");
 const education = readJson("education.json");
 const blogs = readJson("blogs.json");
+const skillsData = readSrcJson("skills.json");
 
 const info = personal.personal_information;
 const email = info["Contact information"].Email;
@@ -45,18 +49,25 @@ const publication = personal.publications;
 const lastUpdated = new Date().toISOString().slice(0, 10);
 
 const preferredSummary =
-  "Pritam Dey is a data scientist at Amgen in Hyderabad, India. He builds AI agents, LLM tools, and Bayesian and Monte Carlo forecasting models for pharmaceutical work. He created the open-source projects WingMate, Interact, and Snatch, and published MRI-based Alzheimer's disease classification research in the Journal of Alzheimer's Disease Reports.";
+  "Pritam Dey is a data scientist at Amgen in Hyderabad, India. He is strongest in classical statistics and machine learning, Bayesian modelling with Monte Carlo simulation, deep learning and foundation models in PyTorch, and agentic LLM workflows with tool use and MCP servers. He created the open-source projects WingMate, Interact, and Snatch, and published MRI-based Alzheimer's disease classification research in the Journal of Alzheimer's Disease Reports.";
 
 const knowsAbout = [
   "AI Agents",
   "Agentic AI",
+  "Agentic workflows",
   "LLM orchestration",
   "Large Language Models",
+  "MCP servers",
   "Machine Learning",
+  "Classical statistics",
   "Deep Learning",
-  "Statistics",
+  "PyTorch",
+  "Foundation models",
   "Bayesian statistics",
+  "Bayesian modelling",
   "Monte Carlo simulation",
+  "MCMC",
+  "Uncertainty quantification",
   "Forecasting",
   "Clinical trial analytics",
   "SAS to R code translation",
@@ -83,6 +94,10 @@ const faqs = [
   {
     q: "Who is Pritam Dey?",
     a: "Pritam Dey is a data scientist at Amgen in Hyderabad, India. He works on AI agents, LLM tools, Bayesian forecasting, and Monte Carlo simulation. He holds an M.Stat from the Indian Statistical Institute and created the open-source projects WingMate, Interact, and Snatch.",
+  },
+  {
+    q: "What are Pritam Dey's strongest technical skills?",
+    a: "Pritam Dey is strongest in classical statistics and machine learning (M.Stat, Indian Statistical Institute), Bayesian modelling and Monte Carlo simulation for uncertainty-aware forecasting, deep learning and foundation-model work in PyTorch, and agentic workflows built on LLMs, tool calling and MCP servers.",
   },
   {
     q: "What does Pritam Dey work on at Amgen?",
@@ -155,6 +170,23 @@ const blogsMd = blogs
 
 const publicationMd = `- ${publication.description}. *Journal of Alzheimer's Disease Reports*, 2024. [DOI](https://doi.org/10.1177/25424823241290694)`;
 
+const capabilitiesMd = skillsData.pillars
+  .map((pillar) => {
+    const highlights = pillar.highlights
+      .map((item) => `- ${clean(item)}`)
+      .join("\n");
+    return `### ${pillar.title} (${pillar.depthLabel})\n\n${clean(
+      pillar.tagline
+    )}\n\n${clean(pillar.summary)}\n\n${highlights}\n\nSkills: ${pillar.skills.join(
+      ", "
+    )}`;
+  })
+  .join("\n\n");
+
+const toolboxMd = skillsData.toolbox
+  .map((group) => `- **${group.group}:** ${group.items.join(", ")}`)
+  .join("\n");
+
 const resumeMd = `# Pritam Dey
 
 Data scientist at Amgen. AI agents, LLMs, forecasting, and machine learning.
@@ -168,6 +200,14 @@ _Last updated: ${lastUpdated}_
 ## Summary
 
 ${preferredSummary}
+
+## Capabilities
+
+${capabilitiesMd}
+
+## Toolbox
+
+${toolboxMd}
 
 ## Experience
 
@@ -208,7 +248,7 @@ ${languages.map((item) => `- ${item}`).join("\n")}
 
 const llmsTxt = `# Pritam Dey
 
-> Data scientist at Amgen working on AI agents, LLMs, forecasting, and machine learning. Based in Hyderabad, India.
+> Data scientist at Amgen. Classical statistics and machine learning, Bayesian modelling, deep learning in PyTorch, and agentic LLM workflows. Based in Hyderabad, India.
 
 ## Canonical
 - [Portfolio](${site}/)
@@ -217,6 +257,7 @@ const llmsTxt = `# Pritam Dey
 - [Full AI context](${site}/llms-full.txt)
 
 ## Sections
+- [Capabilities](${site}/#capabilities)
 - [Experience](${site}/#experience)
 - [Projects](${site}/#projects)
 - [Blogs](${site}/#blogs)
@@ -322,6 +363,27 @@ const faqHtml = faqs
 </article>`
   )
   .join("\n");
+
+const capabilitiesHtml = skillsData.pillars
+  .map(
+    (pillar) => `<article class="space-y-1">
+  <h3 class="text-xl font-bold text-neutral">${h(pillar.title)} <span class="text-sm font-normal text-base-content/70">— ${h(pillar.depthLabel)}</span></h3>
+  <p class="italic text-base-content/80">${h(clean(pillar.tagline))}</p>
+  <p>${h(clean(pillar.summary))}</p>
+  <ul class="list-disc space-y-1 pl-5">
+    ${pillar.highlights.map((item) => `<li>${h(clean(item))}</li>`).join("\n    ")}
+  </ul>
+  <p class="text-sm"><strong>Skills:</strong> ${h(pillar.skills.join(", "))}</p>
+</article>`
+  )
+  .join("\n");
+
+const toolboxHtml = skillsData.toolbox
+  .map(
+    (group) =>
+      `<li><strong>${h(group.group)}:</strong> ${h(group.items.join(", "))}</li>`
+  )
+  .join("\n        ");
 
 const personSchema = {
   "@type": "Person",
@@ -498,6 +560,15 @@ const resumeHtml = `<!doctype html>
           <a class="link link-hover" href="/resume.md">Markdown resume</a>
         </p>
       </header>
+
+      <section class="space-y-4">
+        <h2 class="text-3xl font-bold text-primary">Capabilities</h2>
+        ${capabilitiesHtml}
+        <h3 class="text-xl font-bold">Toolbox</h3>
+        <ul class="list-disc space-y-1 pl-5">
+        ${toolboxHtml}
+        </ul>
+      </section>
 
       <section class="space-y-4">
         <h2 class="text-3xl font-bold text-primary">Experience</h2>

@@ -24,8 +24,8 @@ function devicePixelRatio(): number {
 }
 
 // Page-wide circuit-board traces. Rendered as a fixed layer behind all content
-// and outside #content, because ScrollSmoother transforms #content and that
-// would turn `fixed` into a scroll-away element.
+// and outside #content, so a transformed content wrapper can't turn `fixed`
+// into a scroll-away element.
 export default function PcbBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<PcbEngine | null>(null);
@@ -179,7 +179,9 @@ export default function PcbBackground() {
       }
       applySize(nextWidth, nextHeight);
       engine.resize(width, height, dpr);
-      if (reducedMotionRef.current) drawStill();
+      // A still board is repainted as it stands. `drawStill` re-poses it, which
+      // would lay out a brand new board on every resize.
+      if (reducedMotionRef.current) engine.render();
     });
     resizeObserver.observe(canvas);
 
