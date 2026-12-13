@@ -38,75 +38,74 @@
   prefersdark: false;
   color-scheme: "light";
 
-  /* The four glass knobs. Light glass is neutral white over warm paper. */
-  --color-glass-tint: oklch(93% 0.015 235);
-  --glass-opacity: 18%;
-  --glass-blur: 10px;
-  --glass-saturate: 130%;
+  /* Warm paper page with an opaque surface ladder, so components that use
+     base-200/300 stay legible instead of dissolving into the background. */
+  --color-base-100: oklch(98.2% 0.008 85);
+  --color-base-200: oklch(95.6% 0.012 85);
+  /* Also drives the PCB dot grid, so keep it close to base-100 to stay subtle. */
+  --color-base-300: oklch(96% 0.012 85);
+  --color-base-content: oklch(26% 0.02 260);
+
+  /* Frosted panes, built the same way as the dark theme: a saturated tint at a
+     low opacity, so the blur and saturate behind the pane actually read as
+     glass. A near-white tint at a high opacity made the panes opaque and the
+     frost invisible. The tint is the PCB blue, which also makes the board show
+     through as a soft blue cast. */
+  --color-glass-tint: var(--color-neutral);
+  --glass-opacity: 10%;
+  --glass-blur: 9px;
+  --glass-saturate: 170%;
 
   /* Surface ladder: 1 field, 2 card, 3 raised, 4 overlay. */
   --color-glass-1: oklch(
-    from var(--color-glass-tint) 0.985 calc(c * 0.1) h /
-      calc(var(--glass-opacity) * 0.75)
+    from var(--color-glass-tint) 0.99 calc(c * 0.12) h /
+      calc(var(--glass-opacity) * 0.7)
   );
   --color-glass-2: oklch(
-    from var(--color-glass-tint) 0.99 calc(c * 0.1) h / var(--glass-opacity)
+    from var(--color-glass-tint) 0.995 calc(c * 0.14) h / var(--glass-opacity)
   );
   --color-glass-3: oklch(
-    from var(--color-glass-tint) 0.995 calc(c * 0.08) h /
+    from var(--color-glass-tint) 0.998 calc(c * 0.1) h /
       calc(var(--glass-opacity) * 1.8)
   );
   --color-glass-4: oklch(
-    from var(--color-glass-tint) 1 calc(c * 0.06) h /
-      calc(var(--glass-opacity) * 2.5)
+    from var(--color-glass-tint) 1 calc(c * 0.07) h /
+      calc(var(--glass-opacity) * 2.6)
   );
-  --color-glass-border: oklch(
-    from var(--color-glass-tint) 0.45 calc(c * 0.35) h / 16%
-  );
-  --color-glass-border-strong: oklch(
-    from var(--color-glass-tint) 0.4 calc(c * 0.4) h / 26%
-  );
-  --color-glass-highlight: oklch(100% 0 0 / 80%);
+  --color-glass-border: oklch(26% 0.02 260 / 12%);
+  --color-glass-border-strong: oklch(26% 0.02 260 / 22%);
+  --color-glass-highlight: oklch(100% 0 0 / 90%);
 
   /* Edge light and reflection: white on white, so keep it restrained. */
   --glass-reflect-degree: 115deg;
-  --glass-reflect-opacity: 8%;
-  --glass-border-opacity: 20%;
+  --glass-reflect-opacity: 10%;
+  --glass-border-opacity: 22%;
   --glass-text-shadow-opacity: 0%;
-  --color-glass-sheen: oklch(100% 0 0 / 20%);
+  --color-glass-sheen: oklch(100% 0 0 / 26%);
   --color-glass-text-shadow: oklch(100% 0 0 / 0%);
 
-  /* Shadows come from the text colour so they stay visible on paper. */
-  --shadow-glass-sm: 0 1px 2px
-    oklch(from var(--color-base-content) l c h / 8%);
-  --shadow-glass: 0 2px 8px
-    oklch(from var(--color-base-content) l c h / 10%);
-  --shadow-glass-lift: 0 10px 30px
-    oklch(from var(--color-base-content) l c h / 14%);
-  --shadow-glass-lg: 0 18px 48px
-    oklch(from var(--color-base-content) l c h / 18%);
+  /* Ink shadows: they carry the elevation in a light theme. */
+  --shadow-glass-sm: 0 1px 2px oklch(26% 0.02 260 / 10%);
+  --shadow-glass: 0 2px 10px oklch(26% 0.02 260 / 10%);
+  --shadow-glass-lift: 0 12px 30px oklch(26% 0.02 260 / 14%);
+  --shadow-glass-lg: 0 20px 48px oklch(26% 0.02 260 / 18%);
 
-  /* Your original warm paper base. */
-  --color-base-100: #fbf8f3;
-  --color-base-200: var(--color-glass-2);
-  --color-base-300: var(--color-glass-3);
-  --color-base-content: oklch(
-    from var(--color-base-100) calc(1 - l) calc(c + 0.02) h
-  );
-
-  /* Your original light palette. */
+  /* Same identity as before — ochre, ink blue, rose — tuned for contrast. */
   --color-primary: rgb(165 106 5);
   --color-primary-content: white;
-  --color-secondary: oklch(
-    from var(--color-primary) l calc(c + 0.03) calc(h + 90)
-  );
-  --color-secondary-content: oklch(
-    from var(--color-secondary) 0.98 0.01 h
-  );
-  --color-accent: #f06c7e;
-  --color-accent-content: oklch(from var(--color-accent) calc(1 - l) c h);
+  --color-secondary: oklch(44% 0.1 200);
+  --color-secondary-content: oklch(98% 0.01 200);
+  --color-accent: oklch(52% 0.17 12);
+  --color-accent-content: oklch(98% 0.01 12);
+
   --color-neutral: rgb(63 122 250);
   --color-neutral-content: oklch(from var(--color-neutral) 0.98 0.01 h);
+
+  /* PCB background: traces take the site primary, exactly as dark mode does.
+       The board draws them at the same heavy alpha either way. Pulses keep the
+       neutral blue so the traffic still matches the name and heading tone. */
+    --pcb-trace: var(--color-primary);
+  --pcb-pulse: var(--color-neutral);
 
   --color-info: oklch(58% 0.158 241.966);
   --color-info-content: oklch(97% 0.013 236.62);
@@ -135,7 +134,7 @@
 
   /* The four glass knobs. Change these, and every surface below follows. */
   --color-glass-tint: var(--color-primary);
-  --glass-opacity: 5%;
+  --glass-opacity: 7%;
   --glass-blur: 9px;
   --glass-saturate: 140%;
 
@@ -210,6 +209,11 @@
   );
   --color-accent: #ff6e81;
   --color-accent-content: oklch(from var(--color-accent) calc(1 - l) c h);
+
+  /* No board pulse override: the pink accent already reads well on the dark
+     board. DaisyUI injects a default for every token, so clear it explicitly
+     to let the PCB fall back to `--color-accent`. */
+  --pcb-pulse: ;
   --color-neutral: rgb(250 179 47);
   --color-neutral-content: oklch(from var(--color-neutral) calc(1 - l) c h);
 
@@ -433,21 +437,27 @@
   }
 }
 
-section > h2 {
-  @apply lg:text-7xl md:text-6xl text-5xl flex flex-col justify-start w-fit;
-  font-family: "Poiret One", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+/* Section headers: a tracked-out eyebrow, a solid title, an animated rule. */
+@utility section-eyebrow {
+  @apply font-poiret uppercase tracking-[0.3em] text-xs md:text-sm text-primary;
 }
-section > h2::after {
-  @apply border-b border-primary max-w-[95vw] mt-4 ml-1;
-  content: "";
-  width: var(--header-underline-width, 50%);
+
+@utility section-title {
+  @apply text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-base-content w-fit;
+
+  &::after {
+    content: "";
+    @apply block border-b-2 border-primary max-w-[95vw] mt-3;
+    width: calc(
+      var(--header-underline-width, 50%) +
+        var(--header-underline-stretch, 0%)
+    );
+  }
 }
 
 @layer base {
   :root {
-    --timeline-col-start: 30%;
+    --timeline-col-start: 24%;
   }
 }
 
@@ -602,3 +612,89 @@ section > h2::after {
     @apply bg-background text-foreground;
   }
 } */
+
+/* ---------- Agent spotlight ----------
+   One fixed ring frames the tool-call target; its oversized spread shadow
+   dims everything else, so no clip-path or z-index juggling is needed. */
+@utility agent-scrim {
+  box-shadow: 0 0 0 9999px
+    color-mix(in oklab, var(--color-base-100) 68%, transparent);
+}
+
+@utility animate-agent-ring {
+  animation: agent-ring 1.9s ease-in-out infinite;
+}
+
+@utility animate-agent-sweep {
+  animation: agent-sweep 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@utility animate-agent-chip {
+  animation: agent-chip 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility animate-chat-in {
+  animation: chat-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-base-content) 24%, transparent)
+    transparent;
+}
+
+@keyframes agent-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: scale(1.012);
+    opacity: 0.55;
+  }
+}
+
+@keyframes agent-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+@keyframes agent-chip {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chat-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-agent-ring,
+  .animate-agent-sweep,
+  .animate-agent-chip,
+  .animate-chat-in {
+    animation: none !important;
+  }
+}

@@ -27,7 +27,13 @@ export interface PcbColors {
 }
 
 const TOKEN_BASE = "--color-base-100";
+// The board may override its trace and pulse colors with `--pcb-trace` /
+// `--pcb-pulse`, so a theme can give the whole board a tone that differs from
+// the site palette. When a token is absent, the trace falls back to the DaisyUI
+// primary and the pulse to the DaisyUI accent.
+const TOKEN_TRACE_OVERRIDE = "--pcb-trace";
 const TOKEN_TRACE = "--color-primary";
+const TOKEN_PULSE_OVERRIDE = "--pcb-pulse";
 const TOKEN_PULSE = "--color-accent";
 const TOKEN_GRID = "--color-base-300";
 
@@ -105,13 +111,17 @@ export function resolvePcbColors(): PcbColors | null {
   try {
     const styles = getComputedStyle(document.documentElement);
     const base = readToken(TOKEN_BASE, styles, probe, ctx);
-    const trace = readToken(TOKEN_TRACE, styles, probe, ctx);
+    const trace =
+      readToken(TOKEN_TRACE_OVERRIDE, styles, probe, ctx) ??
+      readToken(TOKEN_TRACE, styles, probe, ctx);
     // Without the trace token there is no board to draw: let the page fall
     // back to its plain theme background rather than inventing a color.
     if (!trace) return null;
 
     const flatTrace = flatten(trace, base);
-    const pulse = readToken(TOKEN_PULSE, styles, probe, ctx);
+    const pulse =
+      readToken(TOKEN_PULSE_OVERRIDE, styles, probe, ctx) ??
+      readToken(TOKEN_PULSE, styles, probe, ctx);
     const grid = readToken(TOKEN_GRID, styles, probe, ctx);
 
     return {

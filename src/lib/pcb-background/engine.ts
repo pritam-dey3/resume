@@ -95,6 +95,15 @@ interface PcbLayout {
   count: number;
 }
 
+// A rectangle of grid cells. A resize starts new paths inside the strip that
+// just became visible.
+type StartBand = {
+  colFrom: number;
+  colTo: number;
+  rowFrom: number;
+  rowTo: number;
+};
+
 interface TraceSpec {
   cell: number;
   cols: number;
@@ -340,7 +349,9 @@ export function createPcbEngine(host: PcbEngineHost): PcbEngine {
 
   // Route a brand new path for one slot. Starts are stratified by slot index so
   // live routes stay spread across the board instead of clumping on one side.
-  function routeTrace(index: number): PcbTrace | null {
+  // `band` restricts where the path may start, which is how paths added by a
+  // resize stay at the edge that just opened up.
+  function routeTrace(index: number, band?: StartBand): PcbTrace | null {
     if (!layout) return null;
     const spec: TraceSpec = {
       cell: layout.cell,
@@ -353,10 +364,14 @@ export function createPcbEngine(host: PcbEngineHost): PcbEngine {
 
     for (let attempt = 0; attempt < 4; attempt++) {
       const rng = makeRng(nextSeed());
-      const startX = Math.round(
-        ((index + rng() * 0.9) / layout.count) * (layout.cols - 1)
-      );
-      const startY = (rng() * layout.rows) | 0;
+      const startX = band
+        ? band.colFrom + ((rng() * (band.colTo - band.colFrom + 1)) | 0)
+        : Math.round(
+            ((index + rng() * 0.9) / layout.count) * (layout.cols - 1)
+          );
+      const startY = band
+        ? band.rowFrom + ((rng() * (band.rowTo - band.rowFrom + 1)) | 0)
+        : (rng() * layout.rows) | 0;
       const trace = makeTrace(rng, startX, startY, spec);
       if (!trace) continue;
 
@@ -367,12 +382,74 @@ export function createPcbEngine(host: PcbEngineHost): PcbEngine {
     return null;
   }
 
-  function buildBoard(): void {
+  function lanesLive(): number {
+    return slots.filter(Boolean).length;
+  }
+
+  // A smaller viewport simply stops showing the paths that ran off its edge.
+  // They are off screen, so dropping them is invisible; anything still on
+  // screen keeps its place.
+  function pruneOffscreen(): void {
+    for (let i = 0; i < slots.length; i++) {
+      const trace = slots[i];
+      if (!trace) continue;
+
+      // Off screen entirely: drop it. Anything still visible keeps its place.
+      const xs = trace.points.map((point) => point.x);
+      const ys = trace.points.map((point) => point.y);
+      const visible =
+        Math.max(...xs) >= 0 &&
+        Math.min(...xs) <= width &&
+        Math.max(...ys) >= 0 &&
+        Math.min(...ys) <= height;
+      if (visible) continue;
+
+      if (trace.occupant) requeue(trace.occupant);
+      slots[i] = null;
+      slotsVersion++;
+    }
+  }
+
+  // A bigger viewport has room the old board never had, so route fresh paths
+  // along the edge it gained rather than leaving that strip bare. Bounded by
+  // the same promise the rest of the traffic keeps: a lane only exists if a
+  // pulse can carry it, so this fills up to the lane cap and never past it.
+  function addLanes(wanted: number, bands: StartBand[]): void {
+    let room = Math.min(wanted, activeCap() - lanesLive());
+    for (let i = 0; i < slots.length && room > 0; i++) {
+      if (slots[i]) continue;
+      const trace = routeTrace(i, bands[i % bands.length]);
+      if (!trace) continue;
+      slots[i] = trace;
+      slotsVersion++;
+      room--;
+    }
+  }
+
+  // Lay the grid over the current viewport. `reset` is a brand new board; the
+  // resize path passes false, which keeps the origin and every routed path so
+  // nothing already on screen moves.
+  function buildBoard(reset = true): void {
     const cell = params.cellSize;
-    const cols = Math.max(4, Math.floor(width / cell) + 1);
-    const rows = Math.max(4, Math.floor(height / cell) + 1);
-    const offsetX = (width - (cols - 1) * cell) / 2;
-    const offsetY = (height - (rows - 1) * cell) / 2;
+    const previous = layout;
+    let cols: number;
+    let rows: number;
+    let offsetX: number;
+    let offsetY: number;
+
+    if (reset || !previous || previous.cell !== cell) {
+      // Fresh board: centre the grid in the viewport.
+      cols = Math.max(4, Math.floor(width / cell) + 1);
+      rows = Math.max(4, Math.floor(height / cell) + 1);
+      offsetX = (width - (cols - 1) * cell) / 2;
+      offsetY = (height - (rows - 1) * cell) / 2;
+    } else {
+      // Resize: keep the origin, extend or trim to cover the viewport.
+      cols = Math.max(4, Math.ceil((width - previous.offsetX) / cell) + 1);
+      rows = Math.max(4, Math.ceil((height - previous.offsetY) / cell) + 1);
+      offsetX = previous.offsetX;
+      offsetY = previous.offsetY;
+    }
 
     layout = {
       cols,
@@ -384,13 +461,11 @@ export function createPcbEngine(host: PcbEngineHost): PcbEngine {
       count: MAX_LANES,
     };
     count = layout.count;
+    builtWander = layout.wander;
+    builtCell = layout.cell;
+    copperDirty = true;
 
-    // Start with an empty board. Slots fill themselves as pulses ask for lanes,
-    // so the first seconds read as the board routing itself.
-    slots = new Array<PcbTrace | null>(count).fill(null);
-    slotsVersion++;
-
-    // One Path2D of dots, rebuilt only when the board changes.
+    // One Path2D of dots, rebuilt only when the grid moves.
     const grid = new Path2D();
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
@@ -399,12 +474,16 @@ export function createPcbEngine(host: PcbEngineHost): PcbEngine {
     }
     gridPath = grid;
 
-    builtWander = layout.wander;
-    builtCell = layout.cell;
+    if (!reset) return;
+
+    // Start with an empty board. Slots fill themselves as pulses ask for lanes,
+    // so the first seconds read as the board routing itself.
+    slots = new Array<PcbTrace | null>(count).fill(null);
+    slotsVersion++;
+
     pendingTime = 0;
     committed = 0;
     nextCreateAt = clock;
-    copperDirty = true;
 
     particles.length = 0;
     syncParticles();
@@ -1068,12 +1147,52 @@ export function createPcbEngine(host: PcbEngineHost): PcbEngine {
     update,
     render,
     pose,
+    // A resize never re-poses the board: the grid keeps its origin, paths keep
+    // the pixels they were routed at, and pulses keep their place on them. A
+    // smaller viewport drops the paths that ran off its edge; a larger one gets
+    // fresh routes along the edge it gained.
     resize(nextWidth: number, nextHeight: number, nextDpr: number) {
+      const previousCols = layout ? layout.cols : 0;
+      const previousRows = layout ? layout.rows : 0;
+      const previousCells = previousCols * previousRows;
+      const lanesBefore = lanesLive();
+
       width = Math.max(1, nextWidth);
       height = Math.max(1, nextHeight);
       dpr = nextDpr > 0 ? nextDpr : 1;
-      buildBoard();
-      copperDirty = true;
+
+      buildBoard(false);
+      pruneOffscreen();
+      if (!layout) return;
+
+      // The strip that just became visible: new columns on the right, new rows
+      // at the bottom. The viewport is anchored top-left, so that is the edge.
+      const bands: StartBand[] = [];
+      if (previousCols > 0 && layout.cols > previousCols) {
+        bands.push({
+          colFrom: previousCols - 1,
+          colTo: layout.cols - 1,
+          rowFrom: 0,
+          rowTo: layout.rows - 1,
+        });
+      }
+      if (previousRows > 0 && layout.rows > previousRows) {
+        bands.push({
+          colFrom: 0,
+          colTo: layout.cols - 1,
+          rowFrom: previousRows - 1,
+          rowTo: layout.rows - 1,
+        });
+      }
+
+      // Only a viewport that gained enough cells to deserve a lane gets new
+      // paths, and only as many as it gained at the density already on screen.
+      // A few pixels of wobble (a phone's address bar) rounds to nothing.
+      const cells = layout.cols * layout.rows;
+      const grown = cells - previousCells;
+      if (grown > 0 && lanesBefore > 0 && bands.length > 0) {
+        addLanes(Math.round((lanesBefore * grown) / previousCells), bands);
+      }
     },
     setParams(next: PcbParams) {
       // Only the params the board itself is drawn from invalidate the cache.

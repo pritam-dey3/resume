@@ -1,0 +1,164 @@
+{
+  "pillars": [
+    {
+      "id": "classical-stats-ml",
+      "tag": "ISI Calcutta M.Stat",
+      "title": "Classical Statistics & Bayesian Modelling",
+      "tagline": "Inference first, every forecast with its uncertainty.",
+      "brief": "M.Stat at ISI — hypothesis testing, regression and clustering, plus Monte Carlo and Bayesian models for drug-sales forecasting at Amgen.",
+      "summary": "M.Stat-trained statistician. I start from the data-generating process — design, assumptions, diagnostics — and I never ship a point estimate on its own: Monte Carlo and Bayesian models return credible intervals, stress-test scenarios, and make the risk of a call explicit.",
+      "depth": 5,
+      "depthLabel": "Signature strength",
+      "highlights": [
+        "M.Stat in Statistics, Indian Statistical Institute (2019–2021)",
+        "Regression, discriminant and factor analysis; clustering with hierarchical validation",
+        "Monte Carlo and Bayesian models for drug-sales forecasting across therapeutic areas (Amgen)",
+        "Credible intervals, scenario analysis and sensitivity analysis to quantify forecast uncertainty"
+      ],
+      "skills": [
+        "Hypothesis testing",
+        "Regression & GLMs",
+        "Multivariate analysis",
+        "Clustering & validation",
+        "Bayesian hierarchical models",
+        "Monte Carlo simulation",
+        "MCMC",
+        "Credible intervals",
+        "Probabilistic forecasting",
+        "Scenario & sensitivity analysis"
+      ],
+      "searchQuery": "regression;clustering;classification;anomaly;root cause;discriminant;factor analysis;stochastic dominance;bayesian;monte carlo;forecast;uncertainty;simulation;probabilistic"
+    },
+    {
+      "id": "machine-learning",
+      "tag": "Applied ML",
+      "title": "Machine Learning",
+      "tagline": "Models that earn their keep.",
+      "brief": "Gradient boosting, retrieval and optimisation for tabular and production problems.",
+      "summary": "I build supervised and unsupervised models end to end — feature design, validation, and the ensembles and retrieval methods that hold up in production rather than just on a leaderboard.",
+      "depth": 5,
+      "depthLabel": "Signature strength",
+      "highlights": [
+        "Ensembles (Random Forest, XGBoost) with rigorous cross-validation",
+        "Genetic-algorithm optimisation for feature and hyperparameter search",
+        "BM25 / tf-idf retrieval powering search and recommendation surfaces",
+        "Anomaly detection and stability-failure prediction in production data"
+      ],
+      "skills": [
+        "Gradient boosting",
+        "Random forests",
+        "Feature engineering",
+        "Model validation",
+        "Information retrieval",
+        "Optimisation",
+        "Anomaly detection",
+        "Recommendation"
+      ],
+      "searchQuery": "xgboost;random forest;ensemble;classification;regression;bm25;recommendation;anomaly;optimisation"
+    },
+    {
+      "id": "deep-learning",
+      "tag": "Core Architectures",
+      "title": "Deep Learning & Foundation Models",
+      "tagline": "PyTorch, from scratch to fine-tuned.",
+      "brief": "PyTorch: transformers from scratch, LLM fine-tuning, computer vision.",
+      "summary": "I build and train neural models directly in PyTorch — transformers and variational autoencoders from scratch, instruction-tuned LLMs for code translation, and computer-vision pipelines for detection and segmentation in the field.",
+      "depth": 4,
+      "depthLabel": "Advanced · production-proven",
+      "highlights": [
+        "Instruction-tuned LLM for SAS ⇄ R code translation (PyTorch, Transformers, Axolotl)",
+        "Transformer built from scratch for structured-data-to-text generation",
+        "Computer vision at scale: YOLOv7 detection and drone-imagery segmentation",
+        "Published: VAE + ML classifiers for MRI-based Alzheimer's classification"
+      ],
+      "skills": [
+        "PyTorch",
+        "Transformers",
+        "LLM fine-tuning",
+        "Variational autoencoders",
+        "Computer vision",
+        "Object detection",
+        "Image segmentation",
+        "Representation learning"
+      ],
+      "searchQuery": "pytorch;transformers;yolov7;opencv;bert;axolotl;segmentation;computer vision"
+    },
+    {
+      "id": "agentic",
+      "tag": "Open-Source Author",
+      "title": "Agentic Workflows & LLM Systems",
+      "tagline": "Agents that do the work, not just answer.",
+      "brief": "Tool-using agents with MCP — author of Interact and WingMate.",
+      "summary": "I design agentic systems with tool use, planning loops and MCP servers — and I run agents on my own development work to compress iteration cycles. Author of Interact (LLM orchestration) and WingMate (local LLM agents).",
+      "depth": 5,
+      "depthLabel": "Signature strength",
+      "highlights": [
+        "Agentic code editor for clinical statisticians: code edits, shell execution, MCP servers",
+        "Author of Interact (LLM orchestration) and WingMate (local-first LLM agents)",
+        "RAG evolved into agentic systems with planning loops and dynamic context management",
+        "Deterministic agent testing with replay-based LLM providers (ReplayLLM)"
+      ],
+      "skills": [
+        "Agent orchestration",
+        "Tool calling",
+        "MCP servers",
+        "Planning loops",
+        "RAG → agentic",
+        "LLM fine-tuning",
+        "Agent evaluation",
+        "Local LLM inference"
+      ],
+      "searchQuery": "agent;llm;mcp;rag;orchestration;conversational;fine tuning"
+    }
+  ],
+  "toolbox": [
+    {
+      "group": "Languages",
+      "items": ["Python", "R", "SQL", "JavaScript", "Rust"]
+    },
+    {
+      "group": "Statistics & ML",
+      "items": [
+        "Scikit-learn",
+        "XGBoost",
+        "Pandas",
+        "SciPy",
+        "UMAP",
+        "Stochastic dominance"
+      ]
+    },
+    {
+      "group": "Deep learning",
+      "items": [
+        "PyTorch",
+        "Transformers",
+        "Axolotl",
+        "YOLOv7",
+        "OpenCV",
+        "Llama.cpp"
+      ]
+    },
+    {
+      "group": "Agents & LLMs",
+      "items": [
+        "Agent orchestration",
+        "MCP servers",
+        "Tool calling",
+        "RAG",
+        "LiteLLM"
+      ]
+    },
+    {
+      "group": "Apps & delivery",
+      "items": [
+        "FastAPI",
+        "React",
+        "Angular",
+        "Streamlit",
+        "Plotly",
+        "Tableau",
+        "AWS"
+      ]
+    }
+  ]
+}

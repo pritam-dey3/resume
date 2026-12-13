@@ -1,158 +1,69 @@
-.three-body {
-  --uib-size: 27px;
-  --uib-speed: 0.8s;
-  --uib-color: var(--color-primary);
-  position: relative;
-  display: inline-block;
-  height: var(--uib-size);
-  width: var(--uib-size);
-  animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
+﻿@import "tailwindcss";
+
+/* Assistant markdown. Kept in the chat chunk so the main bundle does not grow.
+   Colours come from daisyUI theme tokens, written as plain CSS because this
+   file does not load the daisyUI plugin. */
+.markdown > *:first-child {
+  margin-top: 0;
 }
 
-.three-body__dot {
-  position: absolute;
-  height: 100%;
-  width: 30%;
+.markdown > *:last-child {
+  margin-bottom: 0;
 }
 
-.three-body__dot:after {
-  content: "";
-  position: absolute;
-  height: 0%;
-  width: 100%;
-  padding-bottom: 100%;
-  background-color: color-mix(in srgb, var(--uib-color), transparent);
-  border-radius: 50%;
+.markdown p {
+  @apply my-2 leading-relaxed;
 }
 
-.three-body__dot:nth-child(1) {
-  bottom: 5%;
-  left: 0;
-  transform: rotate(60deg);
-  transform-origin: 50% 85%;
-}
-
-.three-body__dot:nth-child(1)::after {
-  bottom: 0;
-  left: 0;
-  animation: wobble1 var(--uib-speed) infinite ease-in-out;
-  animation-delay: calc(var(--uib-speed) * -0.3);
-}
-
-.three-body__dot:nth-child(2) {
-  bottom: 5%;
-  right: 0;
-  transform: rotate(-60deg);
-  transform-origin: 50% 85%;
-}
-
-.three-body__dot:nth-child(2)::after {
-  bottom: 0;
-  left: 0;
-  animation: wobble1 var(--uib-speed) infinite calc(var(--uib-speed) * -0.15)
-    ease-in-out;
-}
-
-.three-body__dot:nth-child(3) {
-  bottom: -5%;
-  left: 0;
-  transform: translateX(116.666%);
-}
-
-.three-body__dot:nth-child(3)::after {
-  top: 0;
-  left: 0;
-  animation: wobble2 var(--uib-speed) infinite ease-in-out;
-}
-
-@keyframes spin78236 {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes wobble1 {
-  0%,
-  100% {
-    transform: translateY(0%) scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateY(-66%) scale(0.65);
-    opacity: 0.8;
-  }
-}
-
-@keyframes wobble2 {
-  0%,
-  100% {
-    transform: translateY(0%) scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateY(66%) scale(0.65);
-    opacity: 0.8;
-  }
-}
-
-@import "tailwindcss";
 .markdown ul {
-    list-style-type: disc;
-    margin-left: 20px;
+  @apply my-2 list-disc space-y-1 pl-5;
 }
 
 .markdown ol {
-    list-style-type: decimal;
-    margin-left: 20px;
+  @apply my-2 list-decimal space-y-1 pl-5;
 }
 
 .markdown h1 {
-    @apply text-2xl font-bold;
+  @apply mt-3 mb-1 text-lg font-bold;
 }
 
 .markdown h2 {
-    @apply text-xl font-bold;
+  @apply mt-3 mb-1 text-base font-bold;
 }
 
 .markdown h3 {
-    @apply text-lg font-bold;
+  @apply mt-2 mb-1 text-sm font-bold;
 }
 
 .markdown strong {
-    @apply font-bold;
+  @apply font-semibold;
 }
 
-.ai-highlight {
-  overflow: hidden;
-  position: relative;
+.markdown a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.ai-highlight:after {
-	content:'';
-  top:0;
-	transform:translateX(100%);
-	width: 40%;
-	height:100%;
-	position: absolute;
-	z-index:1;
-	animation: slide 4s infinite;
-	 
-  /* 
-  CSS Gradient - Shine effect using var(--color-primary)
-  */
-  background: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--color-primary), transparent 54%) 50%, transparent 100%);
+.markdown code {
+  border-radius: 0.25rem;
+  background-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  padding: 0.125rem 0.25rem;
+  font-size: 0.75rem;
 }
 
-/* animation */
+.markdown pre {
+  margin-block: 0.5rem;
+  overflow-x: auto;
+  border-radius: var(--radius-box);
+  background-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  padding: 0.5rem;
+}
 
-@keyframes slide {
-	0% {transform:translateX(-150%) skewX(-25deg);}
-	/* 30% {transform:translateX(150%) skewX(-25deg);} */
-  100% {transform:translateX(300%) skewX(-25deg);}
+.markdown blockquote {
+  border-left: 2px solid
+    color-mix(in oklab, var(--color-primary) 40%, transparent);
+  padding-left: 0.75rem;
+  font-style: italic;
+  opacity: 0.8;
 }

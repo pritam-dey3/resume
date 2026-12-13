@@ -1,6 +1,7 @@
-import type { OpenSourceItem } from "../../about-me-data/dataTypes";
+﻿import type { OpenSourceItem } from "../../about-me-data/dataTypes";
 import { GithubLogoIcon } from "@phosphor-icons/react";
 import { trackEvent } from "../lib/analytics";
+import SectionHeader from "./SectionHeader";
 
 interface OpenSourceProps {
   data: OpenSourceItem[];
@@ -8,35 +9,41 @@ interface OpenSourceProps {
 
 const OpenSource = ({ data }: OpenSourceProps) => {
   return (
-    <section id="open-source" className="space-y-4">
-      <h2 className="text-3xl font-bold text-primary">Open Source</h2>
-      <div className="flex flex-wrap justify-center gap-4">
-        {data.map((item, index) => (
-          <div
-            key={index}
+    <section id="open-source" className="space-y-6">
+      <SectionHeader eyebrow="Public work" title="Open Source" />
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {data.map((item) => (
+          <article
+            key={item.name}
             id={`opensource-${item.name.toLowerCase()}`}
-            className="card glass-2 glass-hover rounded-box w-full md:w-[calc(50%-var(--spacing)*2)] lg:w-[calc(33.333%-var(--spacing)*8/3)]"
+            className="card glass-2 glass-hover rounded-box"
           >
-            <div className="card-body">
-              <h3 className="card-title">
+            <div className="card-body gap-3">
+              <h3 className="card-title text-lg">
                 <a
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-between gap-2 link link-hover text-accent"
-                  onClick={() => trackEvent("opensource_click", { name: item.name })}
+                  className="link link-hover flex w-full items-center justify-between gap-2 text-accent"
+                  onClick={() =>
+                    trackEvent("opensource_click", { name: item.name })
+                  }
                 >
                   {item.name}
                   <GithubLogoIcon
-                    size={24}
+                    size={22}
                     className="shrink-0"
                     aria-hidden="true"
                   />
                 </a>
               </h3>
-              <p dangerouslySetInnerHTML={{ __html: item.description }}></p>
+              <p
+                className="text-base-content/85"
+                dangerouslySetInnerHTML={{ __html: item.description }}
+              />
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
