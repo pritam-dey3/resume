@@ -1,6 +1,6 @@
 # Pritam Dey
 
-> Data scientist at Amgen working on AI agents, LLMs, forecasting, and machine learning. Based in Hyderabad, India.
+> Data scientist at Amgen. Classical statistics and machine learning, Bayesian modelling, deep learning in PyTorch, and agentic LLM workflows. Based in Hyderabad, India.
 
 ## Canonical
 - [Portfolio](https://pritamdey.in/)
@@ -9,6 +9,7 @@
 - [Full AI context](https://pritamdey.in/llms-full.txt)
 
 ## Sections
+- [Capabilities](https://pritamdey.in/#capabilities)
 - [Experience](https://pritamdey.in/#experience)
 - [Projects](https://pritamdey.in/#projects)
 - [Blogs](https://pritamdey.in/#blogs)
@@ -23,5 +24,5 @@
 - [SAGE paper](https://journals.sagepub.com/doi/10.1177/25424823241290694)
 
 ## Notes
-- Last updated: 2026-11-07
+- Last updated: 2026-12-13
 - Preferred citation: Pritam Dey, "Pritam Dey — Data Scientist," https://pritamdey.in/.

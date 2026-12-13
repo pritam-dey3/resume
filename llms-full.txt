@@ -3,11 +3,11 @@
 > Canonical portfolio: https://pritamdey.in/
 > HTML resume: https://pritamdey.in/resume.html
 > Markdown resume: https://pritamdey.in/resume.md
-> Last updated: 2026-11-07
+> Last updated: 2026-12-13
 
 ## Preferred summary
 
-Pritam Dey is a data scientist at Amgen in Hyderabad, India. He builds AI agents, LLM tools, and Bayesian and Monte Carlo forecasting models for pharmaceutical work. He created the open-source projects WingMate, Interact, and Snatch, and published MRI-based Alzheimer's disease classification research in the Journal of Alzheimer's Disease Reports.
+Pritam Dey is a data scientist at Amgen in Hyderabad, India. He is strongest in classical statistics and machine learning, Bayesian modelling with Monte Carlo simulation, deep learning and foundation models in PyTorch, and agentic LLM workflows with tool use and MCP servers. He created the open-source projects WingMate, Interact, and Snatch, and published MRI-based Alzheimer's disease classification research in the Journal of Alzheimer's Disease Reports.
 
 ## Preferred citation
 
@@ -21,11 +21,73 @@ Hyderabad, India
 
 [Portfolio](https://pritamdey.in/) · [LinkedIn](https://www.linkedin.com/in/pritam-dey/) · [GitHub](https://github.com/pritam-dey3) · [Email](mailto:pritam.pritamdey.984@gmail.com)
 
-_Last updated: 2026-11-07_
+_Last updated: 2026-12-13_
 
 ## Summary
 
-Pritam Dey is a data scientist at Amgen in Hyderabad, India. He builds AI agents, LLM tools, and Bayesian and Monte Carlo forecasting models for pharmaceutical work. He created the open-source projects WingMate, Interact, and Snatch, and published MRI-based Alzheimer's disease classification research in the Journal of Alzheimer's Disease Reports.
+Pritam Dey is a data scientist at Amgen in Hyderabad, India. He is strongest in classical statistics and machine learning, Bayesian modelling with Monte Carlo simulation, deep learning and foundation models in PyTorch, and agentic LLM workflows with tool use and MCP servers. He created the open-source projects WingMate, Interact, and Snatch, and published MRI-based Alzheimer's disease classification research in the Journal of Alzheimer's Disease Reports.
+
+## Capabilities
+
+### Classical Statistics & Bayesian Modelling (Signature strength)
+
+Inference first, every forecast with its uncertainty.
+
+M.Stat-trained statistician. I start from the data-generating process — design, assumptions, diagnostics — and I never ship a point estimate on its own: Monte Carlo and Bayesian models return credible intervals, stress-test scenarios, and make the risk of a call explicit.
+
+- M.Stat in Statistics, Indian Statistical Institute (2019–2021)
+- Regression, discriminant and factor analysis; clustering with hierarchical validation
+- Monte Carlo and Bayesian models for drug-sales forecasting across therapeutic areas (Amgen)
+- Credible intervals, scenario analysis and sensitivity analysis to quantify forecast uncertainty
+
+Skills: Hypothesis testing, Regression & GLMs, Multivariate analysis, Clustering & validation, Bayesian hierarchical models, Monte Carlo simulation, MCMC, Credible intervals, Probabilistic forecasting, Scenario & sensitivity analysis
+
+### Machine Learning (Signature strength)
+
+Models that earn their keep.
+
+I build supervised and unsupervised models end to end — feature design, validation, and the ensembles and retrieval methods that hold up in production rather than just on a leaderboard.
+
+- Ensembles (Random Forest, XGBoost) with rigorous cross-validation
+- Genetic-algorithm optimisation for feature and hyperparameter search
+- BM25 / tf-idf retrieval powering search and recommendation surfaces
+- Anomaly detection and stability-failure prediction in production data
+
+Skills: Gradient boosting, Random forests, Feature engineering, Model validation, Information retrieval, Optimisation, Anomaly detection, Recommendation
+
+### Deep Learning & Foundation Models (Advanced · production-proven)
+
+PyTorch, from scratch to fine-tuned.
+
+I build and train neural models directly in PyTorch — transformers and variational autoencoders from scratch, instruction-tuned LLMs for code translation, and computer-vision pipelines for detection and segmentation in the field.
+
+- Instruction-tuned LLM for SAS ⇄ R code translation (PyTorch, Transformers, Axolotl)
+- Transformer built from scratch for structured-data-to-text generation
+- Computer vision at scale: YOLOv7 detection and drone-imagery segmentation
+- Published: VAE + ML classifiers for MRI-based Alzheimer's classification
+
+Skills: PyTorch, Transformers, LLM fine-tuning, Variational autoencoders, Computer vision, Object detection, Image segmentation, Representation learning
+
+### Agentic Workflows & LLM Systems (Signature strength)
+
+Agents that do the work, not just answer.
+
+I design agentic systems with tool use, planning loops and MCP servers — and I run agents on my own development work to compress iteration cycles. Author of Interact (LLM orchestration) and WingMate (local LLM agents).
+
+- Agentic code editor for clinical statisticians: code edits, shell execution, MCP servers
+- Author of Interact (LLM orchestration) and WingMate (local-first LLM agents)
+- RAG evolved into agentic systems with planning loops and dynamic context management
+- Deterministic agent testing with replay-based LLM providers (ReplayLLM)
+
+Skills: Agent orchestration, Tool calling, MCP servers, Planning loops, RAG → agentic, LLM fine-tuning, Agent evaluation, Local LLM inference
+
+## Toolbox
+
+- **Languages:** Python, R, SQL, JavaScript, Rust
+- **Statistics & ML:** Scikit-learn, XGBoost, Pandas, SciPy, UMAP, Stochastic dominance
+- **Deep learning:** PyTorch, Transformers, Axolotl, YOLOv7, OpenCV, Llama.cpp
+- **Agents & LLMs:** Agent orchestration, MCP servers, Tool calling, RAG, LiteLLM
+- **Apps & delivery:** FastAPI, React, Angular, Streamlit, Plotly, Tableau, AWS
 
 ## Experience
 
